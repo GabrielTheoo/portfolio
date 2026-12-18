@@ -4,14 +4,22 @@ import { motorolaAi } from "./motorola-ai";
 import { lifethrive } from "./lifethrive";
 import { lakeside } from "./lakeside";
 import { steelarte } from "./steelarte";
+import { karrow } from "./karrow";
 
 /** Display order on the home grid and the prev/next case navigation. */
-export const projects: Project[] = [steelarte, lakeside, lifethrive, nikeJordan, motorolaAi];
+export const projects: Project[] = [
+  karrow,
+  steelarte,
+  lakeside,
+  lifethrive,
+  nikeJordan,
+  motorolaAi,
+];
 
 export const work = {
   eyebrow: "Selected work",
   heading: "Designed to be used.\nBuilt to convert.",
-  intro: "Five cases. Brand audit to live site.",
+  intro: "Six cases. Design systems, brand audits and live builds.",
 };
 
 export function getProject(slug: string): Project | undefined {
