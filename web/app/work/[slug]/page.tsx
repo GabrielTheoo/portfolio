@@ -343,6 +343,23 @@ export default async function CasePage({
         </section>
       ) : null}
 
+      {/* ─── Design system ─── */}
+      {project.components ? (
+        <section className="px-5 py-24 rail:py-[var(--section-gap)] rail:pl-[var(--content-inset)] rail:pr-[var(--rail-inset)]">
+          <div className="max-w-[62rem]">
+            <div className="mb-6"><LabelPill tone="accent">{project.components.eyebrow}</LabelPill></div>
+            <DisplayHeading text={project.components.heading} />
+            {project.components.intro ? (
+              <p className="mt-6 max-w-xl text-sm font-normal leading-relaxed text-ink-80">
+                {project.components.intro}
+              </p>
+            ) : null}
+
+            <CaseGallery items={project.components.items} fit="contain" />
+          </div>
+        </section>
+      ) : null}
+
       {/* ─── Results ─── */}
       <section className="bg-page px-5 py-24 rail:py-[var(--section-gap)] rail:pl-[var(--content-inset)] rail:pr-[var(--rail-inset)]">
         <div className="max-w-[62rem]">

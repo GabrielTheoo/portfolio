@@ -47,6 +47,17 @@ export const karrow: Project = {
       callout:
         "The creative north star — a writing room, not a dashboard. Quiet surface, one accent, and that accent earned by role rather than applied for decoration.",
     },
+    {
+      eyebrow: "The Method",
+      heading: "Prove it on one screen.\nThen multiply it.",
+      body: [
+        "The product already stood on a shadcn base, with prototypes built on top of it. Rebuilding that from scratch would have thrown away work that was already correct, so the starting point was deliberate: keep the base, and prove the system on a single screen before touching anything else.",
+        "I designed one prototype screen end to end — every state drawn, every token decision made explicitly rather than inherited from the starter. That screen became the reference implementation. From it, working in Claude Code with skills I had set up for the job, I propagated the same decisions across the rest of the library: what each colour is allowed to say, which radius belongs to a control versus a card, what an empty state looks like, and what is banned outright.",
+        "The multiplication is the part that matters. One screen is a sample; a system is the same decision holding in forty places. Making that propagation mechanical rather than manual is why the library is documented to the same depth all the way through, instead of thinning out after the first few components.",
+      ],
+      callout:
+        "Start from what already works, prove the rules on one screen, then let tooling carry them everywhere — rather than redrawing a component library by hand and hoping it stays consistent.",
+    },
   ],
   palette: {
     eyebrow: "Palette",
@@ -74,31 +85,41 @@ export const karrow: Project = {
     steps: [
       {
         index: "01",
+        title: "Audit the Base",
+        body: "The product already ran on shadcn with working prototypes. I read what was there before changing any of it, and kept the parts that were already right — the goal was a system on top of that base, not a second one beside it.",
+      },
+      {
+        index: "02",
         title: "User Journey",
         body: "Mapped the operator's path end to end: connect a publication, train the voice, review drafts, schedule, publish, read performance. Each stage became a route, and each route a set of states to design — including the empty and failed ones.",
       },
       {
-        index: "02",
+        index: "03",
+        title: "One Reference Screen",
+        body: "Designed a single prototype screen with every decision made explicitly: which green, which radius, which elevation, and why each. Settling the arguments once on one screen is cheaper than settling them forty times during review.",
+      },
+      {
+        index: "04",
         title: "Token Foundation",
         body: "295 design tokens covering colour, type, elevation, motion and the chart ramps. Light and dark are both designed rather than derived, each contrast-checked to the same floors. No component ever hardcodes a value.",
       },
       {
-        index: "03",
+        index: "05",
         title: "Named Rules",
         body: "The parts of a system that usually live in someone's head got names and reasons: which green may carry text, what ink means versus what green means, when a gradient is earned. A rule with a name can be cited in review.",
       },
       {
-        index: "04",
+        index: "06",
         title: "Component Library",
-        body: "76 components documented in 71 Storybook stories — including stories for anti-patterns and for cold states, so the library shows what not to build and what an empty screen looks like, not just the happy path.",
+        body: "Propagated the reference screen across the library in Claude Code, driven by skills set up for the task. 76 components in 71 Storybook stories — including stories for anti-patterns and cold states, so the library shows what not to build and what an empty screen looks like, not just the happy path.",
       },
       {
-        index: "05",
+        index: "07",
         title: "Build With the Team",
         body: "Implemented alongside the engineers using AI-assisted tooling, working directly in the codebase rather than handing off a file. Design review happened against the running product, which is where the rules earned their keep.",
       },
       {
-        index: "06",
+        index: "08",
         title: "Brazilian Release",
         body: "Owned the pt-BR version: 2,530 translated strings and the layout consequences of them. Portuguese runs longer than English, so the system had to hold at text lengths the original screens were never drawn for.",
       },
@@ -145,6 +166,68 @@ export const karrow: Project = {
         src: "/projects/karrow/email-aha.webp",
         alt: "Karrow activation email with figures",
         caption: "Activation email",
+      },
+    ],
+  },
+  components: {
+    eyebrow: "The System",
+    heading: "What the library\nactually documents.",
+    intro:
+      "Pulled straight from the project's Storybook. Each page states the rule, shows the contrast figure behind it, and puts the correct use beside the one that is banned — so a decision can be cited in review instead of argued again.",
+    items: [
+      {
+        kind: "image",
+        src: "/projects/karrow/ds-colors.webp",
+        alt: "The green family: three greens with their contrast ratios and the job each one is allowed to do",
+        caption: "Colour — three greens, three jobs, each decided by contrast",
+      },
+      {
+        kind: "image",
+        src: "/projects/karrow/ds-antipatterns.webp",
+        alt: "Anti-pattern page showing a correct gradient use beside a banned gradient heading",
+        caption: "Anti-patterns — the banned case shown next to the correct one",
+      },
+      {
+        kind: "image",
+        src: "/projects/karrow/ds-platform-preview.webp",
+        alt: "Platform preview cards rendering a draft as it will appear on each channel",
+        caption: "The signature component — a draft shown as the channel will render it",
+      },
+      {
+        kind: "image",
+        src: "/projects/karrow/ds-typography.webp",
+        alt: "Typography boundary between the display face and the interface face",
+        caption: "Typography — which family a control is allowed to use, and the failure that names the rule",
+      },
+      {
+        kind: "image",
+        src: "/projects/karrow/ds-elevation.webp",
+        alt: "Elevation scale built from layered ink-tinted shadows",
+        caption: "Elevation — layered ink-tinted shadows, never a grey drop shadow",
+      },
+      {
+        kind: "image",
+        src: "/projects/karrow/ds-motion.webp",
+        alt: "Motion vocabulary: one curve and a duration chosen by how often the motion is seen",
+        caption: "Motion — one curve, durations set by how often you see them",
+      },
+      {
+        kind: "image",
+        src: "/projects/karrow/ds-buttons.webp",
+        alt: "Button variants across the system",
+        caption: "Buttons — every variant, one primary action per region",
+      },
+      {
+        kind: "image",
+        src: "/projects/karrow/ds-cold-states.webp",
+        alt: "Cold states: empty, loading and error states across analytics surfaces",
+        caption: "Cold states — the empty and failed screens, documented like any other",
+      },
+      {
+        kind: "image",
+        src: "/projects/karrow/ds-dashboard.webp",
+        alt: "The full dashboard assembled from the component library",
+        caption: "The dashboard, assembled entirely from the library",
       },
     ],
   },

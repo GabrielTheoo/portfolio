@@ -69,6 +69,14 @@ export type Project = {
   palette?: { eyebrow: string; heading: string; swatches: Swatch[] };
   typography?: { name: string; meta: string; specimen: string; rationale: string };
   gallery?: { eyebrow: string; heading: string; intro?: string; items: Media[] };
+  /** A second gallery, for cases where the design system is its own story
+   *  beat and should not be mixed into the product screens. */
+  components?: {
+    eyebrow: string;
+    heading: string;
+    intro?: string;
+    items: Media[];
+  };
   results: { eyebrow: string; heading: string; body: string[]; stats: Stat[] };
   stack: { eyebrow: string; heading: string; tools: Tool[] };
   cta: { heading: string; body: string };

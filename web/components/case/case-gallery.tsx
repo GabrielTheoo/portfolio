@@ -11,7 +11,16 @@ import type { Media } from "@/content/types";
  * Videos stay paused until hover (or tap on touch), so a gallery of five
  * clips does not start five simultaneous decodes on load.
  */
-export function CaseGallery({ items }: { items: Media[] }) {
+export function CaseGallery({
+  items,
+  fit = "cover",
+}: {
+  items: Media[];
+  /** `contain` for documentation pages, whose aspect ratios vary wildly and
+   *  whose content is the text on them — cropping those to a uniform frame
+   *  throws away the thing worth showing. */
+  fit?: "cover" | "contain";
+}) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const active = openIndex === null ? null : items[openIndex];
 
@@ -52,7 +61,14 @@ export function CaseGallery({ items }: { items: Media[] }) {
             className="group block text-left"
             aria-label={`Expand: ${item.alt}`}
           >
-            <div className="relative aspect-[16/10] overflow-hidden rounded-sm bg-card">
+            <div
+              className={
+                "relative overflow-hidden rounded-sm " +
+                (fit === "contain"
+                  ? "aspect-[4/3] bg-white p-3"
+                  : "aspect-[16/10] bg-card")
+              }
+            >
               {item.kind === "video" ? (
                 <video
                   src={item.src}
@@ -62,7 +78,7 @@ export function CaseGallery({ items }: { items: Media[] }) {
                   playsInline
                   preload="none"
                   aria-label={item.alt}
-                  className="size-full object-cover"
+                  className={"size-full " + (fit === "contain" ? "object-contain object-top" : "object-cover")}
                   onMouseEnter={(e) => void e.currentTarget.play()}
                   onMouseLeave={(e) => e.currentTarget.pause()}
                 />
@@ -72,7 +88,7 @@ export function CaseGallery({ items }: { items: Media[] }) {
                   alt={item.alt}
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+                  className={(fit === "contain" ? "object-contain object-top" : "object-cover") + " transition-transform duration-700 group-hover:scale-[1.02]"}
                 />
               )}
             </div>
