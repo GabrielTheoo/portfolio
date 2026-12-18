@@ -133,15 +133,15 @@ export const karrow: Project = {
     items: [
       {
         kind: "image",
-        src: "/projects/karrow/studio-calendar.webp",
-        alt: "Karrow scheduling calendar with an unscheduled drafts queue",
-        caption: "Scheduling studio — calendar with the unscheduled queue alongside",
+        src: "/projects/karrow/app-calendar.webp",
+        alt: "Posts calendar with the unscheduled queue alongside it",
+        caption: "Scheduling studio — the month view with the unscheduled queue",
       },
       {
         kind: "image",
-        src: "/projects/karrow/drafts-list.webp",
-        alt: "Draft list view with per-channel icons and status chips",
-        caption: "Drafts, filtered by state and channel",
+        src: "/projects/karrow/app-drawer.webp",
+        alt: "Post detail drawer showing a scheduled post and its channel preview",
+        caption: "Post detail — one drawer covering draft, scheduled, published and failed",
       },
       {
         kind: "image",
@@ -173,8 +173,20 @@ export const karrow: Project = {
     eyebrow: "The System",
     heading: "What the library\nactually documents.",
     intro:
-      "Pulled straight from the project's Storybook. Each page states the rule, shows the contrast figure behind it, and puts the correct use beside the one that is banned — so a decision can be cited in review instead of argued again.",
+      "Pulled straight from the project's Storybook. The app ships a glass layer — frosted surfaces over a tinted backdrop — scoped to the authenticated product so the public site never sees it, and written as an unlayered stylesheet so it restyles the shared components without forking them. Underneath it the rules are unchanged: each page states one, shows the contrast figure behind it, and puts the correct use beside the banned one.",
     items: [
+      {
+        kind: "image",
+        src: "/projects/karrow/ds-glass-dashboard.webp",
+        alt: "Dashboard built from the glass layer: frosted cards over a tinted backdrop",
+        caption: "The glass layer — frosted surfaces over the light they blur",
+      },
+      {
+        kind: "image",
+        src: "/projects/karrow/ds-glass-analytics.webp",
+        alt: "Analytics surfaces rendered in the glass layer",
+        caption: "Analytics, same layer — charts, gauges and ordered ramps",
+      },
       {
         kind: "image",
         src: "/projects/karrow/ds-colors.webp",
@@ -196,14 +208,8 @@ export const karrow: Project = {
       {
         kind: "image",
         src: "/projects/karrow/ds-typography.webp",
-        alt: "Typography boundary between the display face and the interface face",
-        caption: "Typography — which family a control is allowed to use, and the failure that names the rule",
-      },
-      {
-        kind: "image",
-        src: "/projects/karrow/ds-elevation.webp",
-        alt: "Elevation scale built from layered ink-tinted shadows",
-        caption: "Elevation — layered ink-tinted shadows, never a grey drop shadow",
+        alt: "Typography rule: which family a control is allowed to use",
+        caption: "Typography — which family a control may use, and the failure that names the rule",
       },
       {
         kind: "image",
@@ -213,21 +219,9 @@ export const karrow: Project = {
       },
       {
         kind: "image",
-        src: "/projects/karrow/ds-buttons.webp",
-        alt: "Button variants across the system",
-        caption: "Buttons — every variant, one primary action per region",
-      },
-      {
-        kind: "image",
         src: "/projects/karrow/ds-cold-states.webp",
         alt: "Cold states: empty, loading and error states across analytics surfaces",
         caption: "Cold states — the empty and failed screens, documented like any other",
-      },
-      {
-        kind: "image",
-        src: "/projects/karrow/ds-dashboard.webp",
-        alt: "The full dashboard assembled from the component library",
-        caption: "The dashboard, assembled entirely from the library",
       },
     ],
   },
