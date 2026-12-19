@@ -22,6 +22,12 @@ export const karrow: Project = {
   },
   sections: [
     {
+      media: {
+        kind: "image",
+        src: "/projects/karrow/ds-glass-dashboard.webp",
+        alt: "The Karrow dashboard: frosted cards over a tinted backdrop",
+        caption: "The studio an operator lands in",
+      },
       eyebrow: "The Product",
       heading: "One newsletter issue.\nA week of posts.\nStill in your voice.",
       body: [
@@ -30,6 +36,12 @@ export const karrow: Project = {
       ],
     },
     {
+      media: {
+        kind: "image",
+        src: "/projects/karrow/board-screens.webp",
+        alt: "Every screen in the system laid out on the design board",
+        caption: "Every screen in the system, on one board",
+      },
       eyebrow: "My Role",
       heading: "Prototype, system,\njourney, and the\nhandoff that held.",
       body: [
@@ -38,6 +50,12 @@ export const karrow: Project = {
       ],
     },
     {
+      media: {
+        kind: "image",
+        src: "/projects/karrow/ds-antipatterns.webp",
+        alt: "Anti-pattern page: the banned gradient heading beside the sanctioned use",
+        caption: "The look the system rejects, written down as a rule",
+      },
       eyebrow: "The Problem",
       heading: "Generic AI tools\nall look the same.",
       body: [
@@ -48,6 +66,12 @@ export const karrow: Project = {
         "The creative north star — a writing room, not a dashboard. Quiet surface, one accent, and that accent earned by role rather than applied for decoration.",
     },
     {
+      media: {
+        kind: "image",
+        src: "/projects/karrow/ds-colors.webp",
+        alt: "The green family page with contrast ratios and the job each green may do",
+        caption: "One screen's decisions, written down so they could be multiplied",
+      },
       eyebrow: "The Method",
       heading: "Prove it on one screen.\nThen multiply it.",
       body: [

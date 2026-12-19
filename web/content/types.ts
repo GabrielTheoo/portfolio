@@ -50,6 +50,10 @@ export type Section = {
   body: string[];
   /** Optional highlighted takeaway rendered as a callout. */
   callout?: string;
+  /** The thing the section is describing. A section that explains a screen,
+   *  a system or a flow should show it rather than only name it — otherwise
+   *  the case reads as an essay about work nobody can see. */
+  media?: Media;
 };
 
 export type Project = {

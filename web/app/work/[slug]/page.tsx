@@ -172,6 +172,28 @@ export default async function CasePage({
             <div>
               <div className="mb-6"><LabelPill tone="accent">{section.eyebrow}</LabelPill></div>
               <DisplayHeading text={section.heading} />
+
+              {/* Show the thing the section is about. A paragraph naming a
+                  screen is worth less than the screen. */}
+              {section.media ? (
+                <figure className="mt-10">
+                  <div className="relative overflow-hidden rounded-sm bg-white p-2">
+                    <Image
+                      src={section.media.src}
+                      alt={section.media.alt}
+                      width={1600}
+                      height={1000}
+                      sizes="(max-width: 1024px) 100vw, 30rem"
+                      className="h-auto w-full rounded-xs"
+                    />
+                  </div>
+                  {section.media.caption ? (
+                    <figcaption className="mt-3 text-xs text-ink-muted">
+                      {section.media.caption}
+                    </figcaption>
+                  ) : null}
+                </figure>
+              ) : null}
             </div>
 
             <div className="space-y-5">
