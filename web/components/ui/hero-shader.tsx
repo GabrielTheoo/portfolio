@@ -36,7 +36,10 @@ interface ShaderBackgroundProps {
   className?: string;
 }
 
-export function ShaderBackground({ children, className }: ShaderBackgroundProps) {
+export function ShaderBackground({
+  children,
+  className,
+}: ShaderBackgroundProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isActive, setIsActive] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
@@ -73,7 +76,6 @@ export function ShaderBackground({ children, className }: ShaderBackgroundProps)
       ref={containerRef}
       className={cn("relative w-full overflow-hidden bg-[#0a0606]", className)}
     >
-
       {/* maxPixelCount caps the fragment cost on high-DPI displays. */}
       <MeshGradient
         className="absolute inset-0 h-full w-full"
@@ -95,10 +97,19 @@ export function ShaderBackground({ children, className }: ShaderBackgroundProps)
         maxPixelCount={1920 * 1080}
       />
 
-      {/* Scrims: hold the copy legible on the left, and stop the shader
-          from fighting the section that follows. */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#0a0606] via-[#0a0606]/40 to-transparent" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-[#0a0606]" />
+      {/* One scrim, and a light one.
+
+          This used to be two heavy ones: an opaque diagonal wash holding
+          copy legible against the bottom-left, and a bottom strip easing
+          into the section below. Both were built for a hero whose text
+          sat over the shader. That text now sits over the grainy mass the
+          hero paints on top, which is opaque page colour where the copy
+          lands and already carries the hand-off downward — so the old
+          scrims were darkening the field for nobody, and taking the red
+          out of exactly the corner the reference is most saturated in.
+          What is left is a hint of weight at the bottom-left, enough to
+          keep the composition from floating. */}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#0a0606]/45 via-transparent to-transparent" />
 
       {children}
     </div>
