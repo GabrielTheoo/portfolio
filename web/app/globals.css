@@ -37,6 +37,8 @@
   /* 0.55, not 0.45: at 0.45 this measured 3.46:1 on --color-card, under
      AA, and it carries every meta label and timestamp. 0.55 → ~4.95:1. */
   --color-ink-muted: rgb(246 239 237 / 0.55);
+  /* Non-text only: composited over the page this measures 2.52:1, under
+     AA. For dividers, watermarks and disabled marks, never for copy. */
   --color-ink-ghost: rgb(246 239 237 / 0.32);
 
   /* ── Hairlines ── */
