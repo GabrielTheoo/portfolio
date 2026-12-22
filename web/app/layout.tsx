@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Instrument_Sans, Inter_Tight } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
 import { AmbientBackdrop } from "@/components/ui/ambient-backdrop";
@@ -9,22 +9,23 @@ import { SvgFilters } from "@/components/ui/svg-filters";
 import { profile } from "@/content/profile";
 
 /**
- * Type pairing, chosen against the reference rather than the old identity.
+ * One grotesque at every size, with a mono for meta.
  *
- * The reference sets display in a tight grotesk at up to 160px with -0.02em
- * tracking and body in a neutral one — a serif cannot carry that. Inter
- * Tight holds the display sizes; Instrument Sans is the closer neutral for
- * body than a geometric face would be. Both are free; the reference's own
- * Tr 3 A and PP Neue Montreal are commercial licences.
+ * The reference sets display, body and labels in a single variable
+ * grotesque and reserves Geist Mono for small caps-ish meta — timestamps,
+ * counts, categories. Its own face, early-sans-variable, is an Adobe
+ * licence, so Geist stands in: it carries the same wide weight range
+ * (the display sizes want 300, not bold) and is the natural partner to
+ * the mono the reference already uses.
  */
-const interTight = Inter_Tight({
-  variable: "--font-inter-tight",
+const geist = Geist({
+  variable: "--font-geist",
   subsets: ["latin"],
   display: "swap",
 });
 
-const instrumentSans = Instrument_Sans({
-  variable: "--font-instrument-sans",
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
   subsets: ["latin"],
   display: "swap",
 });
@@ -43,7 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${interTight.variable} ${instrumentSans.variable} antialiased`}
+      className={`${geist.variable} ${geistMono.variable} antialiased`}
     >
       <body>
         <AmbientBackdrop />
