@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import { Shell } from "@/components/ui/shell";
+
 import type { Project } from "@/content/types";
 
 /**
@@ -34,44 +36,48 @@ export function CaseHero({ project }: { project: Project }) {
         </p>
       </div>
 
-      <div className="grid gap-10 px-5 pb-20 pt-4 rail:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] rail:gap-20 rail:px-10">
-        <div>
-          <nav
-            aria-label="Breadcrumb"
-            className="mb-6 flex items-center gap-2 font-mono text-meta font-medium"
-          >
-            <Link href="/#work" className="opacity-60 hover:opacity-100">
-              Work
-            </Link>
-            <span aria-hidden className="opacity-40">
-              ›
-            </span>
-            <span>{title}</span>
-          </nav>
-
-          <h1 className="font-display text-huge font-light">{title}</h1>
-
-          <p className="mt-4 font-mono text-meta font-medium opacity-70">
-            {project.category}, {project.year}
-          </p>
-
-          {project.liveUrl ? (
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-8 inline-flex items-center gap-2 border-b pb-1 font-mono text-meta font-medium transition-opacity duration-[var(--duration-fast)] hover:opacity-70"
-              style={{ borderColor: "currentColor" }}
+      {/* The intro sits on the same centred measure as the case body, so
+          the title under the band lines up with everything below it. */}
+      <div className="px-5 pb-20 pt-4 rail:px-10">
+        <Shell className="grid gap-10 rail:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] rail:gap-20">
+          <div>
+            <nav
+              aria-label="Breadcrumb"
+              className="mb-6 flex items-center gap-2 font-mono text-meta font-medium"
             >
-              {project.liveLabel ?? "Open the live product"}
-              <span aria-hidden>↗</span>
-            </a>
-          ) : null}
-        </div>
+              <Link href="/#work" className="opacity-60 hover:opacity-100">
+                Work
+              </Link>
+              <span aria-hidden className="opacity-40">
+                ›
+              </span>
+              <span>{title}</span>
+            </nav>
 
-        <p className="text-lead font-light [text-wrap:balance]">
-          {project.summary}
-        </p>
+            <h1 className="font-display text-huge font-light">{title}</h1>
+
+            <p className="mt-4 font-mono text-meta font-medium opacity-70">
+              {project.category}, {project.year}
+            </p>
+
+            {project.liveUrl ? (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-8 inline-flex items-center gap-2 border-b pb-1 font-mono text-meta font-medium transition-opacity duration-[var(--duration-fast)] hover:opacity-70"
+                style={{ borderColor: "currentColor" }}
+              >
+                {project.liveLabel ?? "Open the live product"}
+                <span aria-hidden>↗</span>
+              </a>
+            ) : null}
+          </div>
+
+          <p className="text-lead font-light [text-wrap:balance] rail:pt-1">
+            {project.summary}
+          </p>
+        </Shell>
       </div>
     </header>
   );

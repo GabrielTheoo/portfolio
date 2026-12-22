@@ -1,3 +1,4 @@
+import { Shell } from "@/components/ui/shell";
 import { experience } from "@/content/experience";
 
 /**
@@ -19,37 +20,39 @@ export function Experience() {
       id="experience"
       className="px-5 py-[var(--section-gap)] rail:px-10"
     >
-      <h2 className="mb-12 text-huge font-light text-accent">
-        {experience.heading.replace(/\.$/, "")}
-      </h2>
+      <Shell>
+        <h2 className="mb-12 text-huge font-light text-accent">
+          {experience.heading.replace(/\.$/, "")}
+        </h2>
 
-      <ul>
-        {experience.roles.map((role, i) => (
-          <li
-            key={`${role.company}-${role.period}`}
-            data-reveal-row={i}
-            className="grid grid-cols-1 gap-2 border-t border-rule py-7 rail:grid-cols-[minmax(0,18rem)_minmax(0,1fr)_auto] rail:items-baseline rail:gap-8"
-          >
-            <h3 className="text-item font-normal text-ink">
-              {role.company}
-              {role.current ? (
-                <span
-                  aria-label="current role"
-                  className="ml-2 inline-block size-1.5 translate-y-[-0.35em] rounded-full bg-accent align-middle"
-                />
-              ) : null}
-            </h3>
+        <ul>
+          {experience.roles.map((role, i) => (
+            <li
+              key={`${role.company}-${role.period}`}
+              data-reveal-row={i}
+              className="grid grid-cols-1 gap-2 border-t border-rule py-7 rail:grid-cols-[minmax(0,18rem)_minmax(0,1fr)_auto] rail:items-baseline rail:gap-8"
+            >
+              <h3 className="text-item font-normal text-ink">
+                {role.company}
+                {role.current ? (
+                  <span
+                    aria-label="current role"
+                    className="ml-2 inline-block size-1.5 translate-y-[-0.35em] rounded-full bg-accent align-middle"
+                  />
+                ) : null}
+              </h3>
 
-            <p className="text-[0.9375rem] font-normal text-ink-80">
-              {role.title}
-            </p>
+              <p className="text-[0.9375rem] font-normal text-ink-80">
+                {role.title}
+              </p>
 
-            <p className="font-mono text-meta font-medium text-ink-muted">
-              {role.period}
-            </p>
-          </li>
-        ))}
-      </ul>
+              <p className="font-mono text-meta font-medium text-ink-muted">
+                {role.period}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </Shell>
     </section>
   );
 }

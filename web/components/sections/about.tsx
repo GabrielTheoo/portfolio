@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { Shell } from "@/components/ui/shell";
 import { about } from "@/content/about";
 import { profile } from "@/content/profile";
 
@@ -18,24 +19,26 @@ import { profile } from "@/content/profile";
 export function About() {
   return (
     <section id="about" className="px-5 py-[var(--section-gap)] rail:px-10">
-      <h2 className="mb-10 font-mono text-meta font-medium uppercase tracking-[0.02em] text-ink-muted">
-        {about.eyebrow}
-      </h2>
+      <Shell>
+        <h2 className="mb-10 font-mono text-meta font-medium uppercase tracking-[0.02em] text-ink-muted">
+          {about.eyebrow}
+        </h2>
 
-      <p className="max-w-[52rem] font-display text-[clamp(1.75rem,3.4vw,2.72rem)] font-light leading-[1.02] tracking-[-0.038em] text-ink">
-        {"I'm "}
-        {profile.shortName}
-        <span className="relative mx-2 inline-block size-[0.78em] translate-y-[0.08em] overflow-hidden rounded-full align-baseline">
-          <Image
-            src={about.portrait.src}
-            alt={about.portrait.alt}
-            fill
-            sizes="64px"
-            className="object-cover"
-          />
-        </span>
-        {about.statement}
-      </p>
+        <p className="max-w-[60rem] font-display text-[clamp(1.75rem,3.4vw,2.72rem)] font-light leading-[1.02] tracking-[-0.038em] text-ink">
+          {"I'm "}
+          {profile.shortName}
+          <span className="relative mx-2 inline-block size-[0.78em] translate-y-[0.08em] overflow-hidden rounded-full align-baseline">
+            <Image
+              src={about.portrait.src}
+              alt={about.portrait.alt}
+              fill
+              sizes="64px"
+              className="object-cover"
+            />
+          </span>
+          {about.statement}
+        </p>
+      </Shell>
     </section>
   );
 }

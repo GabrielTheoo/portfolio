@@ -2,10 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { CaseBlock, DisplayHeading } from "@/components/case/case-block";
 import { CaseGallery } from "@/components/case/case-gallery";
 import { CaseHero } from "@/components/case/case-hero";
-import { LabelPill } from "@/components/ui/label-pill";
 import { BeforeAfter } from "@/components/case/before-after";
+import { Shell } from "@/components/ui/shell";
 import { getNeighbours, getProject, projects } from "@/content/projects";
 import { lakesideComparison } from "@/content/projects/lakeside";
 import { lifethrivePrinciples } from "@/content/projects/lifethrive";
@@ -31,30 +32,6 @@ export async function generateMetadata({
   };
 }
 
-/** Splits a heading on `\n` so display type breaks where it was written to. */
-function DisplayHeading({
-  text,
-  className,
-}: {
-  text: string;
-  className?: string;
-}) {
-  return (
-    <h2
-      className={
-        "font-display leading-[0.95] tracking-tight text-ink " +
-        (className ?? "text-3xl md:text-5xl")
-      }
-    >
-      {text.split("\n").map((line, i) => (
-        <span key={i} className="block">
-          {line}
-        </span>
-      ))}
-    </h2>
-  );
-}
-
 export default async function CasePage({
   params,
 }: {
@@ -73,10 +50,11 @@ export default async function CasePage({
       <CaseHero project={project} />
 
       {/* ─── Cover ───
-          The reference opens the case body with the project's own cover at
-          full column width, before any prose. */}
-      <section className="px-5 pt-12 rail:px-10">
-        <div className="max-w-[62rem]">
+          The case body opens on the project's own cover, run the full
+          measure. It is the widest thing on the page on purpose: it sets
+          the measure everything below is read against. */}
+      <section className="px-5 pt-14 rail:px-10">
+        <Shell>
           <div className="relative aspect-[16/9] overflow-hidden rounded-[var(--radius-md)] bg-card">
             {project.cover.kind === "video" ? (
               <video
@@ -95,363 +73,313 @@ export default async function CasePage({
                 alt={project.cover.alt}
                 fill
                 priority
-                sizes="(max-width: 1152px) 100vw, 62rem"
+                sizes="(max-width: 1344px) 100vw, 1344px"
                 className="object-cover"
               />
             )}
           </div>
-        </div>
+        </Shell>
       </section>
 
       {/* ─── Before / after, Lakeside only ─── */}
       {isLakeside ? (
-        <section className="bg-page px-5 py-24 rail:py-[var(--section-gap)] rail:px-10">
-          <div className="max-w-[62rem]">
-            <BeforeAfter
-              before={lakesideComparison.before}
-              after={lakesideComparison.after}
-              hint={lakesideComparison.hint}
-            />
-          </div>
-        </section>
+        <CaseBlock full>
+          <BeforeAfter
+            before={lakesideComparison.before}
+            after={lakesideComparison.after}
+            hint={lakesideComparison.hint}
+          />
+        </CaseBlock>
       ) : null}
 
-      {/* ─── Narrative sections ─── */}
-      {project.sections.map((section, i) => (
-        <section
+      {/* ─── Narrative sections ───
+          Prose runs at a reading measure inside the content column; the
+          figure below it takes the column's full width, so the screen the
+          section is about is seen rather than described. */}
+      {project.sections.map((section) => (
+        <CaseBlock
           key={section.eyebrow}
-          className={
-            "px-5 py-24 rail:py-[var(--section-gap)] rail:px-10 " +
-            (i % 2 === 0 ? "bg-page" : "bg-page")
-          }
+          eyebrow={section.eyebrow}
+          heading={section.heading}
         >
-          <div className="grid max-w-[62rem] gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-20">
-            <div>
-              <div className="mb-6"><LabelPill tone="accent">{section.eyebrow}</LabelPill></div>
-              <DisplayHeading text={section.heading} />
+          <div className="max-w-[44rem] space-y-5">
+            {section.body.map((paragraph) => (
+              <p
+                key={paragraph}
+                className="text-sm font-normal leading-relaxed text-ink-80"
+              >
+                {paragraph}
+              </p>
+            ))}
 
-              {/* Show the thing the section is about. A paragraph naming a
-                  screen is worth less than the screen. */}
-              {section.media ? (
-                <figure className="mt-10">
-                  <div className="relative overflow-hidden rounded-sm bg-white p-2">
-                    <Image
-                      src={section.media.src}
-                      alt={section.media.alt}
-                      width={1600}
-                      height={1000}
-                      sizes="(max-width: 1024px) 100vw, 30rem"
-                      className="h-auto w-full rounded-xs"
-                    />
-                  </div>
-                  {section.media.caption ? (
-                    <figcaption className="mt-3 text-xs text-ink-muted">
-                      {section.media.caption}
-                    </figcaption>
-                  ) : null}
-                </figure>
-              ) : null}
-            </div>
-
-            <div className="space-y-5">
-              {section.body.map((paragraph) => (
-                <p
-                  key={paragraph}
-                  className="text-sm font-normal leading-relaxed text-ink-80"
-                >
-                  {paragraph}
-                </p>
-              ))}
-
-              {section.callout ? (
-                <p className="rounded-sm bg-accent-dim/60 p-6 text-sm font-normal leading-relaxed text-ink">
-                  {section.callout}
-                </p>
-              ) : null}
-            </div>
+            {section.callout ? (
+              <p className="rounded-sm bg-accent-dim/60 p-6 text-sm font-normal leading-relaxed text-ink">
+                {section.callout}
+              </p>
+            ) : null}
           </div>
-        </section>
+
+          {section.media ? (
+            <figure className="mt-12">
+              <div className="relative overflow-hidden rounded-sm bg-white p-2">
+                <Image
+                  src={section.media.src}
+                  alt={section.media.alt}
+                  width={1600}
+                  height={1000}
+                  sizes="(max-width: 1152px) 100vw, 60rem"
+                  className="h-auto w-full rounded-xs"
+                />
+              </div>
+              {section.media.caption ? (
+                <figcaption className="mt-3 text-xs text-ink-muted">
+                  {section.media.caption}
+                </figcaption>
+              ) : null}
+            </figure>
+          ) : null}
+        </CaseBlock>
       ))}
 
-      {/* ─── Pull quote ─── */}
+      {/* ─── Pull quote ───
+          The one block with no label column: it is centred on the measure
+          so the page breathes once between argument and evidence. */}
       {project.pull ? (
-        <section className="bg-card px-5 py-24 rail:py-[var(--section-gap)] rail:px-10">
-          <div className="max-w-[52rem] text-center">
-            <p className="font-display text-2xl italic leading-tight text-ink md:text-4xl">
+        <CaseBlock tone="card" full>
+          <div className="mx-auto max-w-[46rem] text-center">
+            <p className="font-display text-[clamp(1.5rem,3.2vw,2.5rem)] font-light italic leading-[1.1] text-ink">
               &ldquo;{project.pull.quote}&rdquo;
             </p>
-            <p className="mt-8 text-xs font-normal uppercase tracking-[0.14em] text-accent">
+            <p className="mt-8 font-mono text-meta font-medium uppercase tracking-[0.02em] text-accent">
               {project.pull.attribution}
             </p>
           </div>
-        </section>
+        </CaseBlock>
       ) : null}
 
       {/* ─── UX principles, Life Thrive only ─── */}
       {isLifethrive ? (
-        <section className="bg-page px-5 py-24 rail:py-[var(--section-gap)] rail:px-10">
-          <div className="max-w-[62rem]">
-            <div className="mb-6"><LabelPill tone="accent">— UX Principles</LabelPill></div>
-            <DisplayHeading text={"Six decisions that\nearn trust."} />
-
-            <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {lifethrivePrinciples.map((principle) => (
-                <div
-                  key={principle.title}
-                  className="glass-solid rounded-sm p-8"
-                >
-                  <h3 className="font-display text-xl leading-none text-ink">
-                    {principle.title}
-                  </h3>
-                  <p className="mt-4 text-sm font-normal leading-relaxed text-ink-80">
-                    {principle.body}
-                  </p>
-                </div>
-              ))}
-            </div>
+        <CaseBlock
+          eyebrow="— UX Principles"
+          heading={"Six decisions\nthat earn trust."}
+        >
+          <div className="grid gap-5 sm:grid-cols-2 rail:grid-cols-3">
+            {lifethrivePrinciples.map((principle) => (
+              <div key={principle.title} className="glass-solid rounded-sm p-7">
+                <h3 className="font-display text-lg leading-tight text-ink">
+                  {principle.title}
+                </h3>
+                <p className="mt-3 text-sm font-normal leading-relaxed text-ink-80">
+                  {principle.body}
+                </p>
+              </div>
+            ))}
           </div>
-        </section>
+        </CaseBlock>
       ) : null}
 
       {/* ─── Palette ─── */}
       {project.palette ? (
-        <section className="bg-page px-5 py-24 rail:py-[var(--section-gap)] rail:px-10">
-          <div className="max-w-[62rem]">
-            <div className="mb-6"><LabelPill tone="accent">{project.palette.eyebrow}</LabelPill></div>
-            <DisplayHeading text={project.palette.heading} />
-
-            <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-              {project.palette.swatches.map((swatch) => (
-                <div key={swatch.hex}>
-                  <div
-                    className="aspect-[4/3] rounded-sm"
-                    style={{ backgroundColor: swatch.hex }}
-                  />
-                  <p className="mt-4 text-sm font-normal text-ink">
-                    {swatch.name}
-                  </p>
-                  <p className="mt-1 font-mono text-xs text-ink-muted">
-                    {swatch.hex}
-                  </p>
-                  <p className="mt-1 text-xs font-normal text-ink-80">
-                    {swatch.role}
-                  </p>
-                </div>
-              ))}
-            </div>
+        <CaseBlock
+          eyebrow={project.palette.eyebrow}
+          heading={project.palette.heading}
+        >
+          <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 rail:grid-cols-5">
+            {project.palette.swatches.map((swatch) => (
+              <div key={swatch.hex}>
+                <div
+                  className="aspect-square rounded-sm"
+                  style={{ backgroundColor: swatch.hex }}
+                />
+                <p className="mt-3 text-sm font-normal text-ink">
+                  {swatch.name}
+                </p>
+                <p className="mt-1 font-mono text-xs text-ink-muted">
+                  {swatch.hex}
+                </p>
+                <p className="mt-1 text-xs font-normal text-ink-80">
+                  {swatch.role}
+                </p>
+              </div>
+            ))}
           </div>
-        </section>
+        </CaseBlock>
       ) : null}
 
       {/* ─── Typography ─── */}
       {project.typography ? (
-        <section className="bg-page px-5 py-24 rail:py-[var(--section-gap)] rail:px-10">
-          <div className="grid max-w-[62rem] gap-12 lg:grid-cols-2 lg:gap-20">
+        <CaseBlock eyebrow="— Typography" heading={project.typography.name}>
+          <div className="grid gap-10 rail:grid-cols-[minmax(0,1fr)_minmax(0,20rem)] rail:gap-16">
             <div>
-              <div className="mb-6"><LabelPill tone="accent">— Typography</LabelPill></div>
-              <p className="font-display text-3xl leading-[0.95] text-ink md:text-5xl">
+              <p className="font-display text-[clamp(2rem,4.5vw,3.5rem)] font-light leading-[0.95] tracking-[-0.03em] text-ink">
                 {project.typography.specimen.split("\n").map((line, i) => (
                   <span key={i} className="block">
                     {line}
                   </span>
                 ))}
               </p>
-              <p className="mt-8 text-label font-bold uppercase tracking-[0.14em] text-ink-muted">
+              <p className="mt-8 font-mono text-meta font-medium uppercase tracking-[0.02em] text-ink-muted">
                 {project.typography.meta}
               </p>
             </div>
 
-            <div className="lg:pt-20">
-              <h3 className="font-display text-2xl leading-none text-ink">
-                {project.typography.name}
-              </h3>
-              <p className="mt-5 text-sm font-normal leading-relaxed text-ink-80">
-                {project.typography.rationale}
-              </p>
-            </div>
+            <p className="text-sm font-normal leading-relaxed text-ink-80">
+              {project.typography.rationale}
+            </p>
           </div>
-        </section>
+        </CaseBlock>
       ) : null}
 
       {/* ─── Process ─── */}
       {project.process ? (
-        <section className="bg-page px-5 py-24 rail:py-[var(--section-gap)] rail:px-10">
-          <div className="max-w-[62rem]">
-            <div className="mb-6"><LabelPill tone="accent">{project.process.eyebrow}</LabelPill></div>
-            <DisplayHeading text={project.process.heading} />
-            <p className="mt-6 max-w-xl text-sm font-normal leading-relaxed text-ink-80">
-              {project.process.intro}
-            </p>
-
-            <ol className="mt-14 grid gap-6 md:grid-cols-2">
-              {project.process.steps.map((step) => (
-                <li
-                  key={step.index}
-                  className="glass-solid rounded-sm p-8"
-                >
-                  <span className="font-display text-sm leading-none text-accent">
-                    {step.index}
-                  </span>
-                  <h3 className="mt-4 font-display text-xl leading-none text-ink md:text-2xl">
-                    {step.title}
-                  </h3>
-                  <p className="mt-4 text-sm font-normal leading-relaxed text-ink-80">
-                    {step.body}
-                  </p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
+        <CaseBlock
+          eyebrow={project.process.eyebrow}
+          heading={project.process.heading}
+          intro={project.process.intro}
+        >
+          <ol className="grid gap-5 sm:grid-cols-2">
+            {project.process.steps.map((step) => (
+              <li key={step.index} className="glass-solid rounded-sm p-7">
+                <span className="font-mono text-meta font-medium text-accent">
+                  {step.index}
+                </span>
+                <h3 className="mt-3 font-display text-xl leading-tight text-ink">
+                  {step.title}
+                </h3>
+                <p className="mt-3 text-sm font-normal leading-relaxed text-ink-80">
+                  {step.body}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </CaseBlock>
       ) : null}
 
       {/* ─── Gallery ─── */}
       {project.gallery ? (
-        <section className="bg-page px-5 py-24 rail:py-[var(--section-gap)] rail:px-10">
-          <div className="max-w-[62rem]">
-            <div className="mb-6"><LabelPill tone="accent">{project.gallery.eyebrow}</LabelPill></div>
-            <DisplayHeading text={project.gallery.heading} />
-            {project.gallery.intro ? (
-              <p className="mt-6 max-w-xl text-sm font-normal leading-relaxed text-ink-80">
-                {project.gallery.intro}
-              </p>
-            ) : null}
-
-            <CaseGallery items={project.gallery.items} />
-          </div>
-        </section>
+        <CaseBlock
+          eyebrow={project.gallery.eyebrow}
+          heading={project.gallery.heading}
+          intro={project.gallery.intro}
+        >
+          <CaseGallery items={project.gallery.items} />
+        </CaseBlock>
       ) : null}
 
       {/* ─── Design system ─── */}
       {project.components ? (
-        <section className="px-5 py-24 rail:py-[var(--section-gap)] rail:px-10">
-          <div className="max-w-[62rem]">
-            <div className="mb-6"><LabelPill tone="accent">{project.components.eyebrow}</LabelPill></div>
-            <DisplayHeading text={project.components.heading} />
-            {project.components.intro ? (
-              <p className="mt-6 max-w-xl text-sm font-normal leading-relaxed text-ink-80">
-                {project.components.intro}
-              </p>
-            ) : null}
-
-            <CaseGallery items={project.components.items} fit="contain" />
-          </div>
-        </section>
+        <CaseBlock
+          eyebrow={project.components.eyebrow}
+          heading={project.components.heading}
+          intro={project.components.intro}
+        >
+          <CaseGallery items={project.components.items} fit="contain" />
+        </CaseBlock>
       ) : null}
 
-      {/* ─── Results ─── */}
-      <section className="bg-page px-5 py-24 rail:py-[var(--section-gap)] rail:px-10">
-        <div className="max-w-[62rem]">
-          <div className="grid gap-10 lg:grid-cols-2 lg:gap-20">
-            <div>
-              <div className="mb-6"><LabelPill tone="accent">{project.results.eyebrow}</LabelPill></div>
-              <DisplayHeading text={project.results.heading} />
-            </div>
-            <div className="space-y-5">
-              {project.results.body.map((paragraph) => (
-                <p
-                  key={paragraph}
-                  className="text-sm font-normal leading-relaxed text-ink-80"
-                >
-                  {paragraph}
-                </p>
-              ))}
-            </div>
-          </div>
-
-          <dl className="mt-16 grid grid-cols-2 gap-6 lg:grid-cols-4">
-            {project.results.stats.map((stat) => (
-              <div
-                key={stat.label}
-                className="glass-solid rounded-sm p-8"
-              >
-                <dt className="font-display text-4xl leading-none text-ink md:text-5xl">
-                  {stat.value}
-                  {stat.unit ? (
-                    <span className="text-2xl text-accent md:text-3xl">
-                      {stat.unit}
-                    </span>
-                  ) : null}
-                </dt>
-                <dd className="mt-4 text-label font-bold uppercase tracking-[0.14em] text-ink-80">
-                  {stat.label}
-                </dd>
-              </div>
-            ))}
-          </dl>
-
-          {project.liveLabel && project.liveUrl ? (
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-8 inline-block font-mono text-xs text-accent transition-opacity hover:opacity-70"
+      {/* ─── Results ───
+          The argument runs in the content column; the numbers break out
+          across the full measure under it, which is where the eye goes. */}
+      <CaseBlock
+        eyebrow={project.results.eyebrow}
+        heading={project.results.heading}
+      >
+        <div className="max-w-[44rem] space-y-5">
+          {project.results.body.map((paragraph) => (
+            <p
+              key={paragraph}
+              className="text-sm font-normal leading-relaxed text-ink-80"
             >
-              {project.liveLabel}
-            </a>
-          ) : null}
+              {paragraph}
+            </p>
+          ))}
         </div>
-      </section>
+
+        <dl className="mt-12 grid grid-cols-2 gap-5 rail:grid-cols-4">
+          {project.results.stats.map((stat) => (
+            <div key={stat.label} className="glass-solid rounded-sm p-7">
+              <dt className="font-display text-[clamp(2rem,3.6vw,3rem)] font-light leading-none text-ink">
+                {stat.value}
+                {stat.unit ? (
+                  <span className="text-[0.6em] text-accent">{stat.unit}</span>
+                ) : null}
+              </dt>
+              <dd className="mt-3 font-mono text-meta font-medium uppercase tracking-[0.02em] text-ink-80">
+                {stat.label}
+              </dd>
+            </div>
+          ))}
+        </dl>
+
+        {project.liveLabel && project.liveUrl ? (
+          <a
+            href={project.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-8 inline-block font-mono text-meta font-medium text-accent transition-opacity hover:opacity-70"
+          >
+            {project.liveLabel} ↗
+          </a>
+        ) : null}
+      </CaseBlock>
 
       {/* ─── Stack ─── */}
-      <section className="bg-page px-5 py-24 rail:py-[var(--section-gap)] rail:px-10">
-        <div className="max-w-[62rem]">
-          <div className="mb-6"><LabelPill tone="accent">{project.stack.eyebrow}</LabelPill></div>
-          <DisplayHeading text={project.stack.heading} />
-
-          <ul className="mt-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {project.stack.tools.map((tool) => (
-              <li
-                key={tool.name}
-                className="flex items-baseline justify-between gap-4 rounded-sm bg-card px-6 py-5"
-              >
-                <span className="font-display text-lg leading-none text-ink">
-                  {tool.name}
-                </span>
-                <span className="text-right text-label font-bold uppercase tracking-[0.1em] text-ink-muted">
-                  {tool.role}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <CaseBlock
+        eyebrow={project.stack.eyebrow}
+        heading={project.stack.heading}
+      >
+        <ul className="grid gap-3 sm:grid-cols-2 rail:grid-cols-3">
+          {project.stack.tools.map((tool) => (
+            <li
+              key={tool.name}
+              className="flex items-baseline justify-between gap-4 rounded-sm bg-card px-5 py-4"
+            >
+              <span className="font-display text-lg leading-none text-ink">
+                {tool.name}
+              </span>
+              <span className="text-right font-mono text-meta font-medium text-ink-muted">
+                {tool.role}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </CaseBlock>
 
       {/* ─── CTA + prev/next ─── */}
-      <section className="bg-page px-5 pb-16 pt-24 rail:px-10 rail:pt-[var(--section-gap)]">
-        <div className="max-w-[62rem]">
-          <div className="relative overflow-hidden rounded-sm bg-card p-10 md:p-16">
+      <section className="bg-page px-5 pb-16 pt-20 rail:px-10 rail:pt-[var(--section-gap)]">
+        <Shell>
+          <div className="relative overflow-hidden rounded-[var(--radius-md)] bg-card px-8 py-14 text-center md:px-16 md:py-20">
             <div
               aria-hidden
-              className="pointer-events-none absolute -right-32 -top-32 size-96 rounded-full bg-accent/20 blur-[100px]"
+              className="pointer-events-none absolute left-1/2 top-0 size-[28rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/20 blur-[110px]"
             />
-            <div className="relative max-w-2xl">
+            <div className="relative mx-auto max-w-[36rem]">
               <DisplayHeading
                 text={project.cta.heading}
-                className="text-3xl md:text-5xl"
+                className="text-[clamp(1.75rem,3.4vw,3rem)]"
               />
-              <p className="mt-6 text-sm font-normal leading-relaxed text-ink-80">
+              <p className="mt-5 text-sm font-normal leading-relaxed text-ink-80">
                 {project.cta.body}
               </p>
               <Link
                 href="/#contact"
-                className="mt-10 inline-flex items-center gap-2 rounded-full bg-accent px-8 py-3 text-xs font-normal text-white transition-colors duration-200 hover:bg-accent-bright"
+                className="mt-9 inline-flex items-center gap-2 rounded-full bg-accent px-8 py-3 text-xs font-normal text-white transition-colors duration-200 hover:bg-accent-bright"
               >
                 Let&apos;s Talk
               </Link>
             </div>
           </div>
 
-          <nav className="mt-6 grid gap-3 md:grid-cols-2">
+          <nav className="mt-4 grid gap-3 md:grid-cols-2">
             {prev ? (
               <Link
                 href={`/work/${prev.slug}`}
-                className="group glass-solid rounded-sm p-8 transition-colors duration-300 hover:bg-card"
+                className="group glass-solid rounded-sm p-7 transition-colors duration-300 hover:bg-card"
               >
-                <p className="text-label font-bold uppercase tracking-[0.14em] text-ink-muted">
-                  Previous
+                <p className="font-mono text-meta font-medium uppercase tracking-[0.02em] text-ink-muted">
+                  ← Previous
                 </p>
-                <p className="mt-3 font-display text-xl leading-none text-ink transition-colors group-hover:text-accent">
+                <p className="mt-2 font-display text-xl leading-none text-ink transition-colors group-hover:text-accent">
                   {prev.title.lead} {prev.title.rest}
                 </p>
               </Link>
@@ -459,24 +387,24 @@ export default async function CasePage({
             {next ? (
               <Link
                 href={`/work/${next.slug}`}
-                className="group glass-solid rounded-sm p-8 text-right transition-colors duration-300 hover:bg-card"
+                className="group glass-solid rounded-sm p-7 text-right transition-colors duration-300 hover:bg-card md:col-start-2"
               >
-                <p className="text-label font-bold uppercase tracking-[0.14em] text-ink-muted">
-                  Next
+                <p className="font-mono text-meta font-medium uppercase tracking-[0.02em] text-ink-muted">
+                  Next →
                 </p>
-                <p className="mt-3 font-display text-xl leading-none text-ink transition-colors group-hover:text-accent">
+                <p className="mt-2 font-display text-xl leading-none text-ink transition-colors group-hover:text-accent">
                   {next.title.lead} {next.title.rest}
                 </p>
               </Link>
             ) : null}
           </nav>
 
-          <footer className="mt-20 border-t border-rule pt-8">
+          <footer className="mt-16 border-t border-rule pt-8">
             <p className="text-xs font-normal text-ink-muted">
               © 2026 Gabriel Teobaldo. All rights reserved.
             </p>
           </footer>
-        </div>
+        </Shell>
       </section>
     </article>
   );

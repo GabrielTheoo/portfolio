@@ -1,3 +1,4 @@
+import { Shell } from "@/components/ui/shell";
 import { profile } from "@/content/profile";
 
 /**
@@ -23,42 +24,44 @@ export function Contact() {
       id="contact"
       className="px-5 pb-24 pt-[var(--section-gap)] rail:px-10"
     >
-      <h2 className="mb-10 font-mono text-meta font-medium uppercase tracking-[0.02em] text-ink-muted">
-        Contact
-      </h2>
+      <Shell>
+        <h2 className="mb-10 font-mono text-meta font-medium uppercase tracking-[0.02em] text-ink-muted">
+          Contact
+        </h2>
 
-      <a
-        href={`mailto:${profile.email}`}
-        className="block font-display text-[clamp(1.5rem,4.6vw,3.6rem)] font-light leading-[1.02] tracking-[-0.05em] text-ink transition-colors duration-[var(--duration-fast)] hover:text-accent"
-      >
-        {user}@<wbr />
-        {domain}
-      </a>
-
-      <div className="mt-12 flex flex-wrap items-center gap-x-7 gap-y-3 font-mono text-meta font-medium text-ink-muted">
         <a
-          href={`https://wa.me/${whatsapp}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="transition-colors duration-[var(--duration-fast)] hover:text-ink"
+          href={`mailto:${profile.email}`}
+          className="block font-display text-[clamp(1.5rem,4.6vw,3.6rem)] font-light leading-[1.02] tracking-[-0.05em] text-ink transition-colors duration-[var(--duration-fast)] hover:text-accent"
         >
-          WhatsApp ↗
+          {user}@<wbr />
+          {domain}
         </a>
 
-        {profile.socials.map((social) => (
+        <div className="mt-12 flex flex-wrap items-center gap-x-7 gap-y-3 font-mono text-meta font-medium text-ink-muted">
           <a
-            key={social.label}
-            href={social.url}
+            href={`https://wa.me/${whatsapp}`}
             target="_blank"
             rel="noopener noreferrer"
             className="transition-colors duration-[var(--duration-fast)] hover:text-ink"
           >
-            {social.label} ↗
+            WhatsApp ↗
           </a>
-        ))}
 
-        <span className="rail:ml-auto">{profile.location}</span>
-      </div>
+          {profile.socials.map((social) => (
+            <a
+              key={social.label}
+              href={social.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors duration-[var(--duration-fast)] hover:text-ink"
+            >
+              {social.label} ↗
+            </a>
+          ))}
+
+          <span className="rail:ml-auto">{profile.location}</span>
+        </div>
+      </Shell>
     </section>
   );
 }

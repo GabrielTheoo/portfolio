@@ -73,6 +73,12 @@
      used to give up to it. `rail:` is kept as the breakpoint name because
      it marks the same width the layout changes at. */
   --gutter: 2.5rem; /* 40px */
+  /* The measure every block centres on now that the rail is gone. 1344px
+     keeps a 16:9 figure under 1400 (so a 1920 asset never upscales) and
+     still leaves a real margin either side of a 1600px screen. */
+  --content-max: 84rem; /* 1344px */
+  /* The label column of the case-page grid, and the gap to its content. */
+  --case-label: 17rem; /* 272px */
   --section-gap: clamp(4.5rem, 9.5vw, 9rem); /* 72 → 144px */
 
   /* ── Type ──
