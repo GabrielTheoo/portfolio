@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { CaseGallery } from "@/components/case/case-gallery";
+import { CaseHero } from "@/components/case/case-hero";
 import { LabelPill } from "@/components/ui/label-pill";
 import { BeforeAfter } from "@/components/case/before-after";
 import { getNeighbours, getProject, projects } from "@/content/projects";
@@ -69,58 +70,14 @@ export default async function CasePage({
 
   return (
     <article className="bg-page">
-      {/* ─── Hero ─── */}
-      <section className="px-5 pb-16 pt-28 rail:pl-[var(--content-inset)] rail:pr-[var(--rail-inset)] rail:pb-24 rail:pt-16">
+      <CaseHero project={project} />
+
+      {/* ─── Cover ───
+          The reference opens the case body with the project's own cover at
+          full column width, before any prose. */}
+      <section className="px-5 pt-12 rail:pl-[var(--content-inset)] rail:pr-[var(--rail-inset)]">
         <div className="max-w-[62rem]">
-          <div className="mb-7">
-            <LabelPill tone="accent">Case Study · {project.year}</LabelPill>
-          </div>
-
-          <h1 className="font-display text-huge font-bold tracking-tight text-ink">
-            <span className="block">{project.title.lead}</span>
-            <span className="block text-ink-80">
-              {project.title.rest}
-            </span>
-          </h1>
-
-          <ul className="mt-10 flex flex-wrap gap-2">
-            {project.tags.map((tag) => (
-              <li
-                key={tag}
-                className="rounded-full bg-white/5 px-4 py-2 text-label font-bold uppercase tracking-[0.1em] text-ink-80"
-              >
-                {tag}
-              </li>
-            ))}
-          </ul>
-
-          {project.liveUrl ? (
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-10 inline-flex items-center gap-2 rounded-full bg-accent px-8 py-3 text-xs font-normal text-white transition-colors duration-200 hover:bg-accent-bright"
-            >
-              View Live Site
-              <svg
-                aria-hidden
-                className="size-3"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M7 17L17 7M17 7H7M17 7V17"
-                />
-              </svg>
-            </a>
-          ) : null}
-
-          {/* Cover */}
-          <div className="relative mt-14 aspect-[16/9] overflow-hidden rounded-sm bg-card">
+          <div className="relative aspect-[16/9] overflow-hidden rounded-[var(--radius-md)] bg-card">
             {project.cover.kind === "video" ? (
               <video
                 src={project.cover.src}
@@ -138,7 +95,7 @@ export default async function CasePage({
                 alt={project.cover.alt}
                 fill
                 priority
-                sizes="(max-width: 1152px) 100vw, 1152px"
+                sizes="(max-width: 1152px) 100vw, 62rem"
                 className="object-cover"
               />
             )}

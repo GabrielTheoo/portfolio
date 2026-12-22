@@ -67,6 +67,10 @@ export type Project = {
   tags: string[];
   liveUrl?: string;
   liveLabel?: string;
+  /** The project's own colour, which the case page takes over entirely:
+   *  the reference gives each case its subject's ground rather than the
+   *  site's, so a case reads as the product, not as the portfolio. */
+  brand?: { bg: string; ink: string };
   cover: Media;
   sections: Section[];
   process?: { eyebrow: string; heading: string; intro: string; steps: ProcessStep[] };

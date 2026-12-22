@@ -70,7 +70,7 @@
   --rail-width: 14.8rem; /* 237px */
   --rail-inset: 1.112rem; /* 17.792px */
   --content-inset: 16.8rem; /* 268.8px — clears the rail */
-  --section-gap: 12rem; /* 192px */
+  --section-gap: clamp(4.5rem, 9.5vw, 9rem); /* 72 → 144px */
 
   /* ── Type ──
      Display sizes are fluid: the reference's 160px at 1280px wide
@@ -79,17 +79,30 @@
   --font-body: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
-  --text-mega: clamp(3rem, 12.5vw, 10rem); /* → 160px */
-  --text-mega--line-height: 0.9;
-  --text-mega--letter-spacing: -0.02em;
+  --text-mega: clamp(3.25rem, 7.4vw, 8.75rem); /* → 140px */
+  --text-mega--line-height: 0.86;
+  --text-mega--letter-spacing: -0.05em;
 
-  --text-huge: clamp(2.25rem, 4.7vw, 3.78rem); /* → 60.4px */
-  --text-huge--line-height: 1;
-  --text-huge--letter-spacing: -0.019em;
+  --text-huge: clamp(2.5rem, 5.4vw, 3.91rem); /* → 62.6px */
+  --text-huge--line-height: 0.86;
+  --text-huge--letter-spacing: -0.05em;
 
-  --text-display: clamp(2.1rem, 4.6vw, 3.664rem); /* → 58.6px */
-  --text-display--line-height: 1;
-  --text-display--letter-spacing: -0.015em;
+  --text-display: clamp(2.1rem, 4.6vw, 3.5rem); /* → 56px */
+  --text-display--line-height: 0.9;
+  --text-display--letter-spacing: -0.04em;
+
+  /* Project and row titles sit far below the section heading, at a normal
+     weight with only a touch of negative tracking. */
+  --text-item: clamp(1.6rem, 2.2vw, 2.4rem);
+  --text-item--line-height: 1.05;
+  --text-item--letter-spacing: -0.03em;
+
+  --text-lead: clamp(1.25rem, 1.6vw, 1.625rem); /* 20 → 26px */
+  --text-lead--line-height: 1.45;
+  --text-lead--letter-spacing: -0.01em;
+
+  --text-meta: 0.8125rem; /* 13px, set in the mono */
+  --text-meta--line-height: 1.35;
 
   --text-year: clamp(3rem, 5.6vw, 4.448rem); /* → 71.2px */
   --text-year--line-height: 1;

@@ -1,12 +1,18 @@
 import { cn } from "@/lib/utils";
 
-type Size = "mega" | "huge" | "display" | "card";
+type Size = "mega" | "huge" | "display" | "item" | "card";
 
+/**
+ * Weight carries as much of the reference's voice as size does: it sets
+ * display type at 300 and lets the negative tracking do the work, so the
+ * same words at 700 would read like a different site.
+ */
 const SIZES: Record<Size, string> = {
-  mega: "text-mega font-bold",
-  huge: "text-huge font-bold",
-  display: "text-display font-medium",
-  card: "text-title font-medium",
+  mega: "text-mega font-light",
+  huge: "text-huge font-light",
+  display: "text-display font-light",
+  item: "text-item font-normal",
+  card: "text-title font-normal",
 };
 
 /**
@@ -34,11 +40,7 @@ export function Display({
 
   return (
     <Tag
-      className={cn(
-        "font-display tracking-tight text-ink",
-        SIZES[size],
-        className,
-      )}
+      className={cn("font-display text-ink", SIZES[size], className)}
     >
       {lines.map((line, i) => (
         <span key={i} className="block overflow-hidden pb-[0.06em]">
