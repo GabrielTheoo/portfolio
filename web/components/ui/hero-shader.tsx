@@ -30,7 +30,9 @@ const OVERLAY_SPEED = 0.2;
 const HOVER_MULTIPLIER = 1.6;
 
 interface ShaderBackgroundProps {
-  children: React.ReactNode;
+  /** Optional: the hero now layers this behind its content as an
+   *  absolutely-positioned field rather than wrapping it. */
+  children?: React.ReactNode;
   className?: string;
 }
 

@@ -20,7 +20,7 @@ export function CaseHero({ project }: { project: Project }) {
   const ink = project.brand?.ink ?? "#ffffff";
 
   return (
-    <header style={{ backgroundColor: bg, color: ink }}>
+    <header data-topbar-band={ink} style={{ backgroundColor: bg, color: ink }}>
       {/* The name, overrunning the viewport on purpose. `clip` rather than
           `hidden` so no scroll container is created by the overflow. */}
       <div className="relative overflow-clip pb-8 pt-24 rail:pt-20">
@@ -34,7 +34,7 @@ export function CaseHero({ project }: { project: Project }) {
         </p>
       </div>
 
-      <div className="grid gap-10 px-5 pb-20 pt-4 rail:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] rail:gap-20 rail:pl-[var(--content-inset)] rail:pr-[var(--rail-inset)]">
+      <div className="grid gap-10 px-5 pb-20 pt-4 rail:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] rail:gap-20 rail:px-10">
         <div>
           <nav
             aria-label="Breadcrumb"

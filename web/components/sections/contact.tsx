@@ -1,152 +1,64 @@
-import { Section } from "@/components/ui/section";
-import { SectionIntro } from "@/components/ui/section-intro";
-import {
-  MailIcon,
-  PinIcon,
-  SOCIAL_ICONS,
-  WhatsAppIcon,
-} from "@/components/ui/icons";
 import { profile } from "@/content/profile";
 
 /**
- * Contact.
+ * Contact, after the reference's own.
  *
- * Sits where the reference closes with its FAQ accordion — same position
- * and card rhythm, contact detail instead of Q&A. Each channel is marked
- * with its own icon so the row is scannable without reading the labels.
+ * The reference closes on almost nothing: the word Contact, the address
+ * set large enough to be the last thing you see, and links in a line. No
+ * cards, no form, no grid of channels — the page ends on an invitation
+ * rather than a directory.
+ *
+ * The three-card version this replaces made picking a channel feel like a
+ * decision. Email is the channel; the rest are links.
  */
 export function Contact() {
-  /** Digits only, which is what wa.me expects. */
   const whatsapp = profile.phone.replace(/\D/g, "");
+  // Set this large, the address is wider than a narrow viewport. Left to
+  // itself the browser breaks it mid-word ("…hotmail.co / m"); a <wbr>
+  // after the @ gives it the one break point a reader expects.
+  const [user, domain] = profile.email.split("@");
 
   return (
-    <Section id="contact" className="pb-16 rail:pb-16">
-      <SectionIntro
-        eyebrow="Get in touch"
-        heading={"Got something\nto build?"}
-        intro="Design and build, from the first research call to the deployed site. Based in São Paulo, working remotely with teams anywhere."
-      />
-
-      <div className="mt-14 grid gap-3 md:grid-cols-3">
-        <ContactCard
-          href={`mailto:${profile.email}`}
-          icon={<MailIcon className="size-4" />}
-          label="Email"
-          value={profile.email}
-          breakAll
-        />
-
-        <ContactCard
-          href={`https://wa.me/${whatsapp}`}
-          external
-          icon={<WhatsAppIcon className="size-4" />}
-          label="WhatsApp"
-          value={profile.phone}
-        />
-
-        <ContactCard
-          icon={<PinIcon className="size-4" />}
-          label="Based in"
-          value={profile.location}
-        />
-      </div>
-
-      <div data-reveal="up" className="glass-solid mt-3 rounded-sm p-[1.776rem]">
-        <p className="text-label font-bold uppercase leading-none text-ink-muted">
-          Elsewhere
-        </p>
-        <ul className="mt-5 flex flex-wrap gap-1.5">
-          {profile.socials.map((social) => {
-            const Icon = SOCIAL_ICONS[social.label];
-            return (
-              <li key={social.label}>
-                <a
-                  href={social.url}
-                  target={social.url.startsWith("http") ? "_blank" : undefined}
-                  rel={
-                    social.url.startsWith("http")
-                      ? "noopener noreferrer"
-                      : undefined
-                  }
-                  className="inline-flex items-center gap-2 rounded-pill border border-rule-strong px-5 py-2.5 text-tiny leading-none text-ink-80 transition-colors duration-200 hover:border-accent/50 hover:text-accent"
-                >
-                  {Icon ? <Icon className="size-3.5" /> : null}
-                  {social.label}
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-
-      <footer className="mt-24 flex flex-wrap items-center justify-between gap-4 border-t border-rule pt-8">
-        <p className="text-meta text-ink-muted">
-          © 2026 {profile.name}. All rights reserved.
-        </p>
-        <p className="text-meta text-ink-muted">Designed and built in-house</p>
-      </footer>
-    </Section>
-  );
-}
-
-function ContactCard({
-  href,
-  external,
-  icon,
-  label,
-  value,
-  breakAll,
-}: {
-  href?: string;
-  external?: boolean;
-  icon: React.ReactNode;
-  label: string;
-  value: string;
-  /** Long unbroken strings (an address) need to wrap mid-token. */
-  breakAll?: boolean;
-}) {
-  const body = (
-    <>
-      <div className="flex items-center gap-2.5">
-        <span className="flex size-8 items-center justify-center rounded-xs bg-subcard text-accent">
-          {icon}
-        </span>
-        <p className="text-label font-bold uppercase leading-none text-ink-muted">
-          {label}
-        </p>
-      </div>
-      <p
-        className={
-          "mt-5 font-display text-sub font-medium text-ink" +
-          (href ? " transition-colors group-hover:text-accent" : "") +
-          (breakAll ? " break-all" : "")
-        }
-      >
-        {value}
-      </p>
-    </>
-  );
-
-  const shared =
-    "glass-solid min-w-0 rounded-sm p-[1.776rem] transition-colors duration-300";
-
-  if (!href) {
-    return (
-      <div data-reveal="up" className={shared}>
-        {body}
-      </div>
-    );
-  }
-
-  return (
-    <a
-      href={href}
-      data-reveal="up"
-      target={external ? "_blank" : undefined}
-      rel={external ? "noopener noreferrer" : undefined}
-      className={`group ${shared} hover:bg-inner`}
+    <section
+      id="contact"
+      className="px-5 pb-24 pt-[var(--section-gap)] rail:px-10"
     >
-      {body}
-    </a>
+      <h2 className="mb-10 font-mono text-meta font-medium uppercase tracking-[0.02em] text-ink-muted">
+        Contact
+      </h2>
+
+      <a
+        href={`mailto:${profile.email}`}
+        className="block font-display text-[clamp(1.5rem,4.6vw,3.6rem)] font-light leading-[1.02] tracking-[-0.05em] text-ink transition-colors duration-[var(--duration-fast)] hover:text-accent"
+      >
+        {user}@<wbr />
+        {domain}
+      </a>
+
+      <div className="mt-12 flex flex-wrap items-center gap-x-7 gap-y-3 font-mono text-meta font-medium text-ink-muted">
+        <a
+          href={`https://wa.me/${whatsapp}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="transition-colors duration-[var(--duration-fast)] hover:text-ink"
+        >
+          WhatsApp ↗
+        </a>
+
+        {profile.socials.map((social) => (
+          <a
+            key={social.label}
+            href={social.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="transition-colors duration-[var(--duration-fast)] hover:text-ink"
+          >
+            {social.label} ↗
+          </a>
+        ))}
+
+        <span className="rail:ml-auto">{profile.location}</span>
+      </div>
+    </section>
   );
 }

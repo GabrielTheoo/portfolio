@@ -75,7 +75,7 @@ export default async function CasePage({
       {/* ─── Cover ───
           The reference opens the case body with the project's own cover at
           full column width, before any prose. */}
-      <section className="px-5 pt-12 rail:pl-[var(--content-inset)] rail:pr-[var(--rail-inset)]">
+      <section className="px-5 pt-12 rail:px-10">
         <div className="max-w-[62rem]">
           <div className="relative aspect-[16/9] overflow-hidden rounded-[var(--radius-md)] bg-card">
             {project.cover.kind === "video" ? (
@@ -105,7 +105,7 @@ export default async function CasePage({
 
       {/* ─── Before / after, Lakeside only ─── */}
       {isLakeside ? (
-        <section className="bg-page px-5 py-24 rail:py-[var(--section-gap)] rail:pl-[var(--content-inset)] rail:pr-[var(--rail-inset)]">
+        <section className="bg-page px-5 py-24 rail:py-[var(--section-gap)] rail:px-10">
           <div className="max-w-[62rem]">
             <BeforeAfter
               before={lakesideComparison.before}
@@ -121,7 +121,7 @@ export default async function CasePage({
         <section
           key={section.eyebrow}
           className={
-            "px-5 py-24 rail:py-[var(--section-gap)] rail:pl-[var(--content-inset)] rail:pr-[var(--rail-inset)] " +
+            "px-5 py-24 rail:py-[var(--section-gap)] rail:px-10 " +
             (i % 2 === 0 ? "bg-page" : "bg-page")
           }
         >
@@ -175,7 +175,7 @@ export default async function CasePage({
 
       {/* ─── Pull quote ─── */}
       {project.pull ? (
-        <section className="bg-card px-5 py-24 rail:py-[var(--section-gap)] rail:pl-[var(--content-inset)] rail:pr-[var(--rail-inset)]">
+        <section className="bg-card px-5 py-24 rail:py-[var(--section-gap)] rail:px-10">
           <div className="max-w-[52rem] text-center">
             <p className="font-display text-2xl italic leading-tight text-ink md:text-4xl">
               &ldquo;{project.pull.quote}&rdquo;
@@ -189,7 +189,7 @@ export default async function CasePage({
 
       {/* ─── UX principles, Life Thrive only ─── */}
       {isLifethrive ? (
-        <section className="bg-page px-5 py-24 rail:py-[var(--section-gap)] rail:pl-[var(--content-inset)] rail:pr-[var(--rail-inset)]">
+        <section className="bg-page px-5 py-24 rail:py-[var(--section-gap)] rail:px-10">
           <div className="max-w-[62rem]">
             <div className="mb-6"><LabelPill tone="accent">— UX Principles</LabelPill></div>
             <DisplayHeading text={"Six decisions that\nearn trust."} />
@@ -215,7 +215,7 @@ export default async function CasePage({
 
       {/* ─── Palette ─── */}
       {project.palette ? (
-        <section className="bg-page px-5 py-24 rail:py-[var(--section-gap)] rail:pl-[var(--content-inset)] rail:pr-[var(--rail-inset)]">
+        <section className="bg-page px-5 py-24 rail:py-[var(--section-gap)] rail:px-10">
           <div className="max-w-[62rem]">
             <div className="mb-6"><LabelPill tone="accent">{project.palette.eyebrow}</LabelPill></div>
             <DisplayHeading text={project.palette.heading} />
@@ -245,7 +245,7 @@ export default async function CasePage({
 
       {/* ─── Typography ─── */}
       {project.typography ? (
-        <section className="bg-page px-5 py-24 rail:py-[var(--section-gap)] rail:pl-[var(--content-inset)] rail:pr-[var(--rail-inset)]">
+        <section className="bg-page px-5 py-24 rail:py-[var(--section-gap)] rail:px-10">
           <div className="grid max-w-[62rem] gap-12 lg:grid-cols-2 lg:gap-20">
             <div>
               <div className="mb-6"><LabelPill tone="accent">— Typography</LabelPill></div>
@@ -275,7 +275,7 @@ export default async function CasePage({
 
       {/* ─── Process ─── */}
       {project.process ? (
-        <section className="bg-page px-5 py-24 rail:py-[var(--section-gap)] rail:pl-[var(--content-inset)] rail:pr-[var(--rail-inset)]">
+        <section className="bg-page px-5 py-24 rail:py-[var(--section-gap)] rail:px-10">
           <div className="max-w-[62rem]">
             <div className="mb-6"><LabelPill tone="accent">{project.process.eyebrow}</LabelPill></div>
             <DisplayHeading text={project.process.heading} />
@@ -307,7 +307,7 @@ export default async function CasePage({
 
       {/* ─── Gallery ─── */}
       {project.gallery ? (
-        <section className="bg-page px-5 py-24 rail:py-[var(--section-gap)] rail:pl-[var(--content-inset)] rail:pr-[var(--rail-inset)]">
+        <section className="bg-page px-5 py-24 rail:py-[var(--section-gap)] rail:px-10">
           <div className="max-w-[62rem]">
             <div className="mb-6"><LabelPill tone="accent">{project.gallery.eyebrow}</LabelPill></div>
             <DisplayHeading text={project.gallery.heading} />
@@ -324,7 +324,7 @@ export default async function CasePage({
 
       {/* ─── Design system ─── */}
       {project.components ? (
-        <section className="px-5 py-24 rail:py-[var(--section-gap)] rail:pl-[var(--content-inset)] rail:pr-[var(--rail-inset)]">
+        <section className="px-5 py-24 rail:py-[var(--section-gap)] rail:px-10">
           <div className="max-w-[62rem]">
             <div className="mb-6"><LabelPill tone="accent">{project.components.eyebrow}</LabelPill></div>
             <DisplayHeading text={project.components.heading} />
@@ -340,7 +340,7 @@ export default async function CasePage({
       ) : null}
 
       {/* ─── Results ─── */}
-      <section className="bg-page px-5 py-24 rail:py-[var(--section-gap)] rail:pl-[var(--content-inset)] rail:pr-[var(--rail-inset)]">
+      <section className="bg-page px-5 py-24 rail:py-[var(--section-gap)] rail:px-10">
         <div className="max-w-[62rem]">
           <div className="grid gap-10 lg:grid-cols-2 lg:gap-20">
             <div>
@@ -394,7 +394,7 @@ export default async function CasePage({
       </section>
 
       {/* ─── Stack ─── */}
-      <section className="bg-page px-5 py-24 rail:py-[var(--section-gap)] rail:pl-[var(--content-inset)] rail:pr-[var(--rail-inset)]">
+      <section className="bg-page px-5 py-24 rail:py-[var(--section-gap)] rail:px-10">
         <div className="max-w-[62rem]">
           <div className="mb-6"><LabelPill tone="accent">{project.stack.eyebrow}</LabelPill></div>
           <DisplayHeading text={project.stack.heading} />
@@ -418,7 +418,7 @@ export default async function CasePage({
       </section>
 
       {/* ─── CTA + prev/next ─── */}
-      <section className="bg-page px-5 pb-16 pt-24 rail:pl-[var(--content-inset)] rail:pr-[var(--rail-inset)] rail:pt-[var(--section-gap)]">
+      <section className="bg-page px-5 pb-16 pt-24 rail:px-10 rail:pt-[var(--section-gap)]">
         <div className="max-w-[62rem]">
           <div className="relative overflow-hidden rounded-sm bg-card p-10 md:p-16">
             <div

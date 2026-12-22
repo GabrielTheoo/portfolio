@@ -4,9 +4,11 @@ import "./globals.css";
 
 import { AmbientBackdrop } from "@/components/ui/ambient-backdrop";
 import { MotionProvider } from "@/components/motion-provider";
-import { SideRail } from "@/components/rail/side-rail";
+import { TopBar } from "@/components/top-bar";
 import { SvgFilters } from "@/components/ui/svg-filters";
 import { profile } from "@/content/profile";
+import { projects } from "@/content/projects";
+import { experience } from "@/content/experience";
 
 /**
  * One grotesque at every size, with a mono for meta.
@@ -49,7 +51,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <AmbientBackdrop />
         <SvgFilters />
-        <SideRail />
+        <TopBar counts={{ work: projects.length, experience: experience.roles.length }} />
         <MotionProvider />
         <main>{children}</main>
       </body>

@@ -1,69 +1,41 @@
 import Image from "next/image";
 
-import { Display } from "@/components/ui/display";
-import { LabelPill } from "@/components/ui/label-pill";
-import { Section } from "@/components/ui/section";
 import { about } from "@/content/about";
+import { profile } from "@/content/profile";
 
 /**
- * About: a summary and the portrait.
+ * About, after the reference's own.
  *
- * Deliberately short. The Resume section below carries the full history, so
- * repeating it as a timeline here only added length to scroll past.
+ * One statement set large in weight 300 with tight negative tracking,
+ * and the portrait dropped inline as a round chip inside the sentence —
+ * the face arrives where the name does, rather than as a photo in a
+ * column beside three paragraphs.
+ *
+ * What the old version carried in supporting paragraphs and a facts grid
+ * is either already visible in the work or belongs in the experience list
+ * below. The reference's About is one idea long, and that is the point.
  */
 export function About() {
   return (
-    <Section id="about" tone="solid">
-      <LabelPill tone="accent">{about.eyebrow}</LabelPill>
+    <section id="about" className="px-5 py-[var(--section-gap)] rail:px-10">
+      <h2 className="mb-10 font-mono text-meta font-medium uppercase tracking-[0.02em] text-ink-muted">
+        {about.eyebrow}
+      </h2>
 
-      <div className="mt-6">
-        <Display text={about.heading} size="display" />
-      </div>
-
-      <div className="mt-16 grid gap-10 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:gap-16">
-        {/* Portrait. Lives here rather than in the rail, so it gets a size
-            worth looking at. */}
-        <div data-reveal="up" className="lg:sticky lg:top-8 lg:self-start">
-          <div className="relative aspect-square w-full overflow-hidden rounded-sm bg-card">
-            <Image
-              src={about.portrait.src}
-              alt={about.portrait.alt}
-              fill
-              sizes="(max-width: 1024px) 100vw, 20rem"
-              className="object-cover"
-            />
-          </div>
-
-          <dl className="mt-3 grid grid-cols-2 gap-3">
-            {about.facts.map((fact) => (
-              <div key={fact.label} className="glass rounded-sm p-3.5">
-                <dt className="text-label font-bold uppercase leading-none text-ink-muted">
-                  {fact.label}
-                </dt>
-                <dd className="mt-2 text-tiny leading-snug text-ink">
-                  {fact.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-
-        <div className="max-w-[34rem] space-y-6">
-          {about.body.map((paragraph, i) => (
-            <p
-              key={paragraph}
-              data-reveal="up"
-              className={
-                i === 0
-                  ? "text-row font-medium leading-snug text-ink"
-                  : "text-copy text-ink-80"
-              }
-            >
-              {paragraph}
-            </p>
-          ))}
-        </div>
-      </div>
-    </Section>
+      <p className="max-w-[52rem] font-display text-[clamp(1.75rem,3.4vw,2.72rem)] font-light leading-[1.02] tracking-[-0.038em] text-ink">
+        {"I'm "}
+        {profile.shortName}
+        <span className="relative mx-2 inline-block size-[0.78em] translate-y-[0.08em] overflow-hidden rounded-full align-baseline">
+          <Image
+            src={about.portrait.src}
+            alt={about.portrait.alt}
+            fill
+            sizes="64px"
+            className="object-cover"
+          />
+        </span>
+        {about.statement}
+      </p>
+    </section>
   );
 }

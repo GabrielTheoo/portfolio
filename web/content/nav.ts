@@ -9,11 +9,18 @@
  */
 export type NavItem = { label: string; id: string };
 
+/**
+ * Lower-case single nouns, in the order the page runs. The reference
+ * writes its nav this way and it is doing real work: a nav of sentence
+ * fragments ("About me", "What you get") reads as marketing, while one
+ * word reads as a place.
+ *
+ * `capabilities` and `resume` are gone with the sections they pointed at.
+ */
 export const NAV_ITEMS: NavItem[] = [
   { label: "Home", id: "top" },
-  { label: "About me", id: "about" },
-  { label: "Projects", id: "work" },
-  { label: "What you get", id: "capabilities" },
-  { label: "Resume", id: "resume" },
-  { label: "Contact", id: "contact" },
+  { label: "work", id: "work" },
+  { label: "about", id: "about" },
+  { label: "experience", id: "experience" },
+  { label: "contact", id: "contact" },
 ];

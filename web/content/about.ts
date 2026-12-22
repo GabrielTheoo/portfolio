@@ -8,6 +8,12 @@
  */
 export const about = {
   eyebrow: "About me",
+  /** One sentence, continuing from "I'm Gabriel" and the inline portrait.
+   *  The reference's About is a single statement set large — the three
+   *  supporting paragraphs that used to follow said the same thing again
+   *  at a size nobody reads. */
+  statement:
+    " \u2014 UX/UI and Product Designer in S\u00e3o Paulo, deep into design systems. I draw the system and the screens in the same place the product ships from, so what is documented is what is live.",
   heading: "Design that\nholds up under\nuse.",
   body: [
     "I am a graphic designer and UX professional working across branding, interface design and illustration, with advanced command of Photoshop, Illustrator, After Effects and Figma.",

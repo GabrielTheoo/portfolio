@@ -31,7 +31,7 @@ export function Section({
     <section
       id={id}
       className={cn(
-        "relative px-5 rail:pl-[var(--content-inset)] rail:pr-[var(--rail-inset)]",
+        "relative px-5 rail:px-10",
         tight ? "py-20 rail:py-24" : "py-24 rail:py-[var(--section-gap)]",
         tone === "solid" && "bg-page",
         className,

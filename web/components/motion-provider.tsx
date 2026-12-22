@@ -222,28 +222,58 @@ export function MotionProvider() {
         );
       });
 
-      // Horizontal project gallery: pin the viewport and translate the
-      // track by its own overflow width.
-      const track = document.querySelector<HTMLElement>("[data-h-track]");
-      const pin = document.querySelector<HTMLElement>("[data-h-pin]");
-      if (track && pin && railBreakpoint) {
-        const distance = () => track.scrollWidth - pin.clientWidth;
-        if (distance() > 0) {
-          gsap.to(track, {
-            x: () => -distance(),
-            ease: "none",
-            scrollTrigger: {
-              trigger: pin,
-              start: "top top",
-              end: () => `+=${distance()}`,
-              pin: true,
-              scrub: 1,
-              invalidateOnRefresh: true,
-              anticipatePin: 1,
+      // Project rows drift sideways as they pass.
+      //
+      // The reference gives each row its own translate3d at its own rate,
+      // which is what stops the list reading as a stack of identical
+      // cards — they arrive at slightly different moments. `data-drift`
+      // carries the direction (+1 / -1) and the row's own travel is a
+      // fraction of the viewport, so it never opens a horizontal
+      // scrollbar on the document.
+      //
+      // Replaces the pinned sideways gallery that used to live here: it
+      // hid most of the work behind an interaction, and on a trackpad it
+      // fought the user's own scrolling.
+      if (railBreakpoint) {
+        gsap.utils.toArray<HTMLElement>("[data-drift]").forEach((row) => {
+          const dir = Number(row.dataset.drift ?? 1) || 1;
+          const travel = Math.min(90, window.innerWidth * 0.06) * dir;
+          gsap.fromTo(
+            row,
+            { x: travel },
+            {
+              x: -travel,
+              ease: "none",
+              scrollTrigger: {
+                trigger: row,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 1,
+                invalidateOnRefresh: true,
+              },
             },
-          });
-        }
+          );
+        });
       }
+
+      // Experience rows reveal in sequence rather than together: the
+      // reference staggers them off the list's own entrance, so the
+      // shape of a career assembles instead of appearing.
+      const rows = gsap.utils.toArray<HTMLElement>("[data-reveal-row]");
+      rows.forEach((row) => {
+        gsap.fromTo(
+          row,
+          { y: 24, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.7,
+            ease: "power3.out",
+            delay: Number(row.dataset.revealRow ?? 0) * 0.07,
+            scrollTrigger: { trigger: row, start: "top 92%", once: true },
+          },
+        );
+      });
     });
 
     // The new document is a different height, and Lenis caches its

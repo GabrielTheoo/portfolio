@@ -1,103 +1,56 @@
 import { ShaderBackground } from "@/components/ui/hero-shader";
-import { Display } from "@/components/ui/display";
-import { NAV_ITEMS } from "@/content/nav";
+import { LocalClock } from "@/components/ui/local-clock";
 import { hero, profile } from "@/content/profile";
 
 /**
- * Hero.
+ * Hero, after the reference's own.
  *
- * The outer section is taller than the viewport and the visual inside it is
- * sticky, so the hero holds while you scroll past it. Over that distance the
- * motion provider fades everything marked `data-hero-fade` out and assembles
- * the side rail — the handoff from hero to the rest of the page.
+ * Three layers. A red field at the back; the name set so large it runs
+ * off both edges, clipped rather than fitted — the word is the image, and
+ * reading all of it is not the point; and a bottom row carrying the only
+ * sentence above the fold, with the local time and availability opposite.
  *
- * The hero carries its own nav for the same reason the reference does: while
- * the rail is still hidden, this is the only navigation on the page. The two
- * cross over rather than leaving a gap with neither.
- *
- * Without JS the hero simply sits there and the rail is already visible, so
- * nothing here depends on the animation running.
+ * The hero this replaces stacked an eyebrow, a three-line headline, a
+ * subhead and two buttons: four messages competing for the space the
+ * reference gives to one.
  */
 export function Hero() {
-  // The extra height is scroll budget for the handoff, so it only applies
-  // where the handoff runs. On phones the rail is a sheet and nothing
-  // animates, so the extra height there would just be dead scroll.
   return (
-    <section id="top" data-hero className="relative h-svh rail:h-[175svh]">
-      <div className="sticky top-0 h-svh overflow-hidden">
-        <ShaderBackground className="flex h-full flex-col">
-          {/* ── Hero nav: hands over to the rail on scroll ── */}
-          <div
-            data-hero-fade
-            className="relative z-20 hidden flex-wrap items-center justify-between gap-6 px-5 pt-6 rail:flex rail:pl-[var(--content-inset)] rail:pr-[var(--rail-inset)]"
-          >
-            <span className="font-display text-xl font-bold leading-none tracking-tight text-ink">
-              Gabriel<span className="text-accent">.</span>
-            </span>
+    <section
+      id="top"
+      data-hero
+      data-topbar-band="var(--color-ink)"
+      className="relative flex min-h-svh flex-col justify-end overflow-clip"
+    >
+      <ShaderBackground className="absolute inset-0" />
 
-            <nav className="flex items-center gap-6">
-              {NAV_ITEMS.filter((item) => item.id !== "top").map((item) => (
-                <a
-                  key={item.id}
-                  href={`#${item.id}`}
-                  className="font-display text-label font-bold uppercase leading-none text-ink-60 transition-colors duration-200 hover:text-accent"
-                >
-                  {item.label}
-                </a>
-              ))}
-            </nav>
+      {/* The name, overrunning the viewport on purpose. aria-hidden
+          because the page's accessible name is the h1 below it. */}
+      <div
+        aria-hidden
+        data-hero-fade
+        className="pointer-events-none relative z-10 flex justify-center"
+      >
+        <span
+          className="whitespace-nowrap font-display font-light leading-[0.78] tracking-[-0.055em] text-ink"
+          style={{ fontSize: "clamp(8rem, 34vw, 34rem)" }}
+        >
+          {profile.shortName}
+        </span>
+      </div>
 
-            <a
-              href={`mailto:${profile.email}`}
-              className="ml-auto font-display text-label font-bold uppercase leading-none text-ink transition-colors duration-200 hover:text-accent"
-            >
-              {profile.email}
-            </a>
-          </div>
+      <div className="relative z-10 flex flex-col gap-8 px-5 pb-10 pt-8 rail:flex-row rail:items-end rail:justify-between rail:px-10 rail:pb-12">
+        <h1 className="max-w-[24ch] text-lead font-normal text-ink">
+          {hero.sub}
+        </h1>
 
-          {/* ── Hero copy ── */}
-          <div
-            data-hero-fade
-            className="relative z-20 mt-auto px-5 pb-16 rail:pb-24 rail:pl-[var(--content-inset)] rail:pr-[var(--rail-inset)]"
-          >
-            <div
-              className="relative mb-7 inline-flex items-center rounded-pill bg-white/5 px-3 py-1 backdrop-blur-sm"
-              style={{ filter: "url(#glass-effect)" }}
-            >
-              <div className="absolute left-1 right-1 top-0 h-px rounded-full bg-gradient-to-r from-transparent via-white/25 to-transparent" />
-              <span className="relative z-10 text-label font-bold uppercase leading-none text-ink-80">
-                {hero.eyebrow}
-              </span>
-            </div>
-
-            <Display
-              as="h1"
-              text={hero.heading}
-              size="huge"
-              reveal={false}
-              className="max-w-[46rem]"
-            />
-
-            <p className="mt-8 max-w-[26rem] text-copy text-ink-80">
-              {hero.sub}
-            </p>
-
-            <div className="mt-10 flex flex-wrap items-center gap-3">
-              <a
-                href="#work"
-                className="inline-flex h-11 items-center rounded-md bg-accent px-8 text-copy font-medium text-on-accent transition-colors duration-200 hover:bg-accent-bright"
-              >
-                {hero.primaryCta}
-              </a>
-              <a
-                href="#resume"
-                className="inline-flex h-11 items-center rounded-md border border-rule-strong px-8 text-copy font-medium text-ink transition-colors duration-200 hover:bg-white/10"
-              >
-                {hero.secondaryCta}
-              </a>
-            </div>
-          </div>
-        </ShaderBackground>
+        <div className="flex flex-col items-start gap-2 font-mono text-meta font-medium text-ink-80 rail:items-end">
+          <LocalClock location={profile.location} />
+          <p className="flex items-center gap-2">
+            <span aria-hidden className="size-1.5 rounded-full bg-accent" />
+            {hero.eyebrow}
+          </p>
+        </div>
       </div>
     </section>
   );

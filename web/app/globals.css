@@ -69,9 +69,10 @@
   --duration-mid: 240ms;
   --duration-enter: 450ms;
 
-  --rail-width: 14.8rem; /* 237px */
-  --rail-inset: 1.112rem; /* 17.792px */
-  --content-inset: 16.8rem; /* 268.8px — clears the rail */
+  /* The fixed left rail is gone, and with it the 237px every viewport
+     used to give up to it. `rail:` is kept as the breakpoint name because
+     it marks the same width the layout changes at. */
+  --gutter: 2.5rem; /* 40px */
   --section-gap: clamp(4.5rem, 9.5vw, 9rem); /* 72 → 144px */
 
   /* ── Type ──
