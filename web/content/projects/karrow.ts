@@ -9,7 +9,6 @@ export const karrow: Project = {
   year: "2026",
   tags: ["Product Design", "Design System", "UX/UI", "Localisation"],
   liveUrl: "https://getkarrow.com",
-  liveLabel: "Open the live product",
   /* The product's own green, read off its tokens, so the case opens in the
      colour an operator actually works in. */
   brand: { bg: "#0b1f14", ink: "#eafff2" },

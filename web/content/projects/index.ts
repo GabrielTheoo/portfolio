@@ -5,10 +5,12 @@ import { lifethrive } from "./lifethrive";
 import { lakeside } from "./lakeside";
 import { steelarte } from "./steelarte";
 import { karrow } from "./karrow";
+import { sellscout } from "./sellscout";
 
 /** Display order on the home grid and the prev/next case navigation. */
 export const projects: Project[] = [
   karrow,
+  sellscout,
   steelarte,
   lakeside,
   lifethrive,
@@ -19,7 +21,7 @@ export const projects: Project[] = [
 export const work = {
   eyebrow: "Selected work",
   heading: "Designed to be used.\nBuilt to convert.",
-  intro: "Six cases. Design systems, brand audits and live builds.",
+  intro: "Seven cases. Design systems, brand audits and live builds.",
 };
 
 export function getProject(slug: string): Project | undefined {
