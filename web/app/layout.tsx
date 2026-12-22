@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Pirata_One } from "next/font/google";
 import "./globals.css";
 
 import { AmbientBackdrop } from "@/components/ui/ambient-backdrop";
@@ -32,6 +32,22 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
+/**
+ * The reference sets its own name in blackletter and nothing else on the
+ * site in it: one word, at a size where the face reads as a mark rather
+ * than as type. Its own cut is licensed; Pirata One is the blackletter
+ * that stays legible at that scale, where the more ornate ones turn a
+ * seven-letter name into a pattern.
+ *
+ * For the hero wordmark alone. Nothing else should take it.
+ */
+const pirata = Pirata_One({
+  variable: "--font-gothic-face",
+  weight: "400",
+  subsets: ["latin"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: `${profile.shortName} | ${profile.role}`,
   description: profile.tagline,
@@ -46,7 +62,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geist.variable} ${geistMono.variable} antialiased`}
+      className={`${geist.variable} ${geistMono.variable} ${pirata.variable} antialiased`}
     >
       <body>
         <AmbientBackdrop />

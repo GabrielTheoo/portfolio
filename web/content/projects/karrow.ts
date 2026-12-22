@@ -13,10 +13,13 @@ export const karrow: Project = {
      colour an operator actually works in. */
   brand: { bg: "#0b1f14", ink: "#eafff2" },
   liveLabel: "getkarrow.com",
+  // The cover is the system, not the marketing site. The landing page
+  // said what the product sells; this says what the work was — the
+  // components the case is actually about, on the product's own colour.
   cover: {
     kind: "image",
-    src: "/projects/karrow/hero.webp",
-    alt: "Karrow landing page: turn every newsletter issue into a week of social posts",
+    src: "/projects/karrow/cover-components.webp",
+    alt: "Karrow design system components: stat cards, a channel-mix donut, a performance chart and a reach-rate gauge, laid out as a kit",
   },
   pull: {
     quote:

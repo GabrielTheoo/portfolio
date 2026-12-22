@@ -138,51 +138,34 @@ export function MotionProvider() {
       // over to the rest of the page.
       const hero = document.querySelector<HTMLElement>("[data-hero]");
       const heroFades = gsap.utils.toArray<HTMLElement>("[data-hero-fade]");
-      const railCards = gsap.utils.toArray<HTMLElement>("[data-rail-card]");
       const railBreakpoint = window.matchMedia("(min-width: 72rem)").matches;
 
-      /** Release the rail unconditionally. The CSS hides it, so any path
-       *  that does not run the timeline has to call this or the rail would
-       *  stay invisible for good. */
-      const showRail = () => gsap.set(railCards, { autoAlpha: 1, x: 0 });
-
-      if (hero && railBreakpoint) {
-        const tl = gsap.timeline({
+      // The hero clears as you scroll off it.
+      //
+      // The reference drives this off its own scroll position: the
+      // wordmark lifts and fades while the field behind it stays, so the
+      // page empties out rather than simply scrolling away. Scrubbed, so
+      // it tracks the scroll instead of running on a trigger.
+      //
+      // This used to be half of a handoff to the fixed left rail, keyed
+      // `top top` → `bottom bottom` across a hero that was 175svh tall to
+      // give that handoff room. The rail is gone and the hero is one
+      // viewport, so those two points resolved to the same scroll offset:
+      // a zero-length range, and no fade at all. `bottom top` is the one
+      // viewport of travel the hero actually has.
+      if (hero) {
+        gsap.to(heroFades, {
+          opacity: 0,
+          y: -90,
+          ease: "none",
           scrollTrigger: {
             trigger: hero,
             start: "top top",
-            end: "bottom bottom",
+            end: "bottom top",
             scrub: 0.6,
             invalidateOnRefresh: true,
-            // If the measured distance collapses — a zero-height hero, a
-            // layout that has not settled — there is no scroll range to
-            // drive the handoff, so hand the rail over immediately rather
-            // than leaving the page with no navigation at all.
-            onRefresh: (self) => {
-              if (self.end - self.start < 1) showRail();
-            },
           },
         });
-
-        // Durations are explicit and normalised to a 1.0 timeline: on the
-        // defaults the copy hit zero at ~47% while the rail was still
-        // assembling, leaving a stretch of bare shader with a half-built
-        // rail. The copy now clears over most of the range and the rail
-        // starts a beat later, so it reads as a handoff.
-        tl.to(heroFades, { opacity: 0, y: -80, ease: "none", duration: 0.78 }, 0);
-
-        // autoAlpha, not opacity: it flips visibility too, so the
-        // still-invisible rail cannot swallow clicks over the hero.
-        tl.fromTo(
-          railCards,
-          { autoAlpha: 0, x: -28 },
-          { autoAlpha: 1, x: 0, ease: "none", duration: 0.45, stagger: 0.045 },
-          0.28,
-        );
-      } else {
-        // No hero on this route, or below the rail breakpoint where the rail
-        // is a toggled sheet rather than a fixed column.
-        showRail();
       }
 
       // Masked line reveals for display headings.

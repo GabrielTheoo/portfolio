@@ -24,16 +24,26 @@ export function Hero() {
     >
       <ShaderBackground className="absolute inset-0" />
 
-      {/* The name, overrunning the viewport on purpose. aria-hidden
-          because the page's accessible name is the h1 below it. */}
+      {/* The name, overrunning the viewport on purpose, and dissolving
+          downward into the field behind it rather than ending on a hard
+          baseline — the reference's letters do the same, which is what
+          stops the word reading as a headline pasted over a gradient.
+          The mask is pure paint, so the type underneath is untouched.
+          aria-hidden because the page's accessible name is the h1. */}
       <div
         aria-hidden
         data-hero-fade
         className="pointer-events-none relative z-10 flex justify-center"
       >
         <span
-          className="whitespace-nowrap font-display font-light leading-[0.78] tracking-[-0.055em] text-ink"
-          style={{ fontSize: "clamp(8rem, 34vw, 34rem)" }}
+          className="whitespace-nowrap font-gothic leading-[0.9] tracking-[-0.02em] text-ink"
+          style={{
+            fontSize: "clamp(6rem, 26vw, 26rem)",
+            maskImage:
+              "linear-gradient(to bottom, #000 18%, rgb(0 0 0 / 0.55) 62%, transparent 97%)",
+            WebkitMaskImage:
+              "linear-gradient(to bottom, #000 18%, rgb(0 0 0 / 0.55) 62%, transparent 97%)",
+          }}
         >
           {profile.shortName}
         </span>
